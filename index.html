@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- // EDIT HERE: Page title and share metadata -->
+    <title>Happy Anniversary Interactive Gift</title>
+    <meta name="description" content="A romantic interactive penguin anniversary gift with a love letter, memory collage, virtual hug, and surprise reveal." />
+    <meta property="og:title" content="Happy Anniversary Interactive Gift" />
+    <meta property="og:description" content="A romantic interactive penguin anniversary gift with a love letter, memory collage, virtual hug, and surprise reveal." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Fredoka (playful rounded display), Patrick Hand (handwritten note), Dancing Script (romantic cursive) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap"
+          rel="stylesheet" />
+
+    <!-- External Stylesheet (relative path) -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Subtle ambient floating hearts/sparkles layer -->
+    <div class="ambient-bg" id="ambientBg" aria-hidden="true"></div>
+
+    <main class="stage" id="appStage">
+        <!-- =========================================================
+             SCREEN 1: PLS ACCEPT THE GIFT
+             ========================================================= -->
+        <section class="screen is-active" id="screen-intro" aria-labelledby="introTitle">
+            <div class="screen-inner center-stack">
+                <!-- // EDIT HERE: Opening invitation title -->
+                <h1 class="display-title" id="introTitle">PLS ACCEPT THE GIFT</h1>
+
+                <div class="hero-penguin-wrap" aria-hidden="true">
+                    <!-- Floating Hearts around jumping penguin -->
+                    <div class="floating-hearts">
+                        <svg class="f-heart fh-1" viewBox="0 0 32 30"><path d="M16 28S2 18.4 2 9.2A7.2 7.2 0 0 1 16 5.4 7.2 7.2 0 0 1 30 9.2C30 18.4 16 28 16 28z" /></svg>
+                        <svg class="f-heart fh-2" viewBox="0 0 32 30"><path d="M16 28S2 18.4 2 9.2A7.2 7.2 0 0 1 16 5.4 7.2 7.2 0 0 1 30 9.2C30 18.4 16 28 16 28z" /></svg>
+                        <svg class="f-heart fh-3" viewBox="0 0 32 30"><path d="M16 28S2 18.4 2 9.2A7.2 7.2 0 0 1 16 5.4 7.2 7.2 0 0 1 30 9.2C30 18.4 16 28 16 28z" /></svg>
+                        <svg class="f-heart fh-4" viewBox="0 0 32 30"><path d="M16 28S2 18.4 2 9.2A7.2 7.2 0 0 1 16 5.4 7.2 7.2 0 0 1 30 9.2C30 18.4 16 28 16 28z" /></svg>
+                        <svg class="f-heart fh-5" viewBox="0 0 32 30"><path d="M16 28S2 18.4 2 9.2A7.2 7.2 0 0 1 16 5.4 7.2 7.2 0 0 1 30 9.2C30 18.4 16 28 16 28z" /></svg>
+                        <svg class="f-heart fh-6" viewBox="0 0 32 30"><path d="M16 28S2 18.4 2 9.2A7.2 7.2 0 0 1 16 5.4 7.2 7.2 0 0 1 30 9.2C30 18.4 16 28 16 28z" /></svg>
+                    </div>
+
+                    <!-- High-Resolution Jumping Happy Penguin -->
+                    <img class="penguin-img penguin-jump"
+                         src="penguins/penguin_intro_stand.jpg"
+                         alt="Happy bouncing penguin"
+                         draggable="false" />
+                    <div class="penguin-shadow"></div>
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" class="glossy-btn" id="btnYes">YES</button>
+                    <button type="button" class="glossy-btn" id="btnNo">NO</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 2: WHY DID YOU CLICK NO!
+             ========================================================= -->
+        <section class="screen" id="screen-no" aria-labelledby="noTitle">
+            <div class="screen-inner center-stack">
+                <h2 class="display-title" id="noTitle">WHY DID YOU CLICK NO!</h2>
+
+                <div class="crying-penguin-wrap" aria-hidden="true">
+                    <div class="crying-penguin-stage" id="cryingPenguinStage">
+                        <img class="penguin-crying-img is-visible"
+                             id="cryFrameSobbing"
+                             src="penguins/penguin_cry_sobbing.jpg"
+                             alt="Dramatically sobbing penguin"
+                             draggable="false" />
+                        <img class="penguin-crying-img"
+                             id="cryFrameFlood"
+                             src="penguins/penguin_cry_flood.jpg"
+                             alt="Dramatically crying penguin with tear puddle"
+                             draggable="false" />
+                    </div>
+                </div>
+
+                <button type="button" class="glossy-btn glossy-btn--wide" id="btnTryAgain">TRY AGAIN</button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 3: CHOOSE A PENGUIN (3-Gift Hub)
+             ========================================================= -->
+        <section class="screen" id="screen-choose" aria-labelledby="chooseTitle">
+            <div class="screen-inner center-stack">
+                <header class="choose-header">
+                    <h2 class="choose-title" id="chooseTitle">Choose a penguin</h2>
+                    <p class="choose-subtitle">Each one has something special to say ✨</p>
+                </header>
+
+                <div class="penguins-trio" role="group" aria-label="Three gift penguins">
+                    <!-- Penguin 1: Opens Happy Anniversary + Love Note -->
+                    <button type="button" class="penguin-choice" data-target="screen-celebrate" aria-label="Choose first penguin for anniversary surprise">
+                        <img class="gift-penguin-img"
+                             src="penguins/penguin_gift_box.jpg"
+                             alt=""
+                             aria-hidden="true"
+                             draggable="false" />
+                        <span class="gift-penguin-shadow" aria-hidden="true"></span>
+                        <span class="penguin-visited-dot" aria-hidden="true">♥</span>
+                    </button>
+
+                    <!-- Penguin 2: Opens Photo Collage + Will You Be Mine -->
+                    <button type="button" class="penguin-choice" data-target="screen-collage" aria-label="Choose second penguin for memory photo collage">
+                        <img class="gift-penguin-img"
+                             src="penguins/penguin_gift_box.jpg"
+                             alt=""
+                             aria-hidden="true"
+                             draggable="false" />
+                        <span class="gift-penguin-shadow" aria-hidden="true"></span>
+                        <span class="penguin-visited-dot" aria-hidden="true">♥</span>
+                    </button>
+
+                    <!-- Penguin 3: Opens Virtual Hug + Big I Love You Envelope -->
+                    <button type="button" class="penguin-choice" data-target="screen-hug" aria-label="Choose third penguin for virtual hug and love envelope">
+                        <img class="gift-penguin-img"
+                             src="penguins/penguin_gift_box.jpg"
+                             alt=""
+                             aria-hidden="true"
+                             draggable="false" />
+                        <span class="gift-penguin-shadow" aria-hidden="true"></span>
+                        <span class="penguin-visited-dot" aria-hidden="true">♥</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 4A-1: HAPPY ANNIVERSARY CELEBRATION + CAKE
+             ========================================================= -->
+        <section class="screen" id="screen-celebrate" aria-labelledby="celebrateTitle">
+            <div class="celebrate-canvas">
+                <!-- Top-Left Chick Wearing Party Hat -->
+                <svg class="sticker-chick" viewBox="0 0 130 140" aria-hidden="true">
+                    <!-- Party Hat -->
+                    <polygon points="56,42 74,10 88,44" fill="#9bd5f5" stroke="#3c332f" stroke-width="3" stroke-linejoin="round" />
+                    <circle cx="74" cy="10" r="6" fill="#ff7d96" stroke="#3c332f" stroke-width="2.5" />
+                    <circle cx="67" cy="30" r="3" fill="#ffe169" />
+                    <circle cx="78" cy="36" r="3" fill="#ff8fab" />
+                    <!-- Chick Body -->
+                    <ellipse cx="66" cy="96" rx="34" ry="30" fill="#ffe066" stroke="#3c332f" stroke-width="3" />
+                    <circle cx="66" cy="64" r="27" fill="#ffe066" stroke="#3c332f" stroke-width="3" />
+                    <circle cx="56" cy="60" r="3.2" fill="#3c332f" />
+                    <circle cx="76" cy="60" r="3.2" fill="#3c332f" />
+                    <ellipse cx="49" cy="66" rx="5" ry="3" fill="#ff8fa3" />
+                    <ellipse cx="83" cy="66" rx="5" ry="3" fill="#ff8fa3" />
+                    <polygon points="62,65 70,65 66,72" fill="#f59f35" stroke="#3c332f" stroke-width="2" stroke-linejoin="round" />
+                    <!-- Waving wings -->
+                    <ellipse cx="30" cy="88" rx="12" ry="7" transform="rotate(-30 30 88)" fill="#ffe066" stroke="#3c332f" stroke-width="3" />
+                    <ellipse cx="102" cy="88" rx="12" ry="7" transform="rotate(30 102 88)" fill="#ffe066" stroke="#3c332f" stroke-width="3" />
+                    <!-- Mini confetti sparkles -->
+                    <path d="M18 36 L24 42 M106 32 L112 26 M112 52 L118 54" stroke="#f77f94" stroke-width="3" stroke-linecap="round" />
+                </svg>
+
+                <!-- Center Happy Anniversary Stacked Title + Cake Penguin -->
+                <div class="celebrate-center">
+                    <h2 class="anniversary-banner" id="celebrateTitle">
+                        <span class="banner-word banner-happy">HAPPY</span>
+                        <span class="banner-word banner-anniversary">ANNIVERSARY</span>
+                    </h2>
+
+                    <div class="cake-penguin-stage">
+                        <span class="wish-note">MAKE A WISH</span>
+                        <svg class="wish-arrow" viewBox="0 0 60 40" aria-hidden="true">
+                            <path d="M8 10 Q32 8 48 28" fill="none" stroke="#5b4d48" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4" />
+                            <path d="M40 28 L49 30 L48 20" fill="none" stroke="#5b4d48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+
+                        <button type="button" class="cake-penguin-btn" id="cakeGroup" aria-label="Make a wish with the anniversary cake penguin">
+                            <img class="party-penguin-img"
+                                 src="penguins/penguin_party_cake.jpg"
+                                 alt="Party penguin holding an anniversary cake"
+                                 draggable="false" />
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bottom-Left Confetti Popper -->
+                <svg class="sticker-popper" viewBox="0 0 120 120" aria-hidden="true">
+                    <polygon points="16,104 42,60 60,78" fill="#ffb703" stroke="#3c332f" stroke-width="3" stroke-linejoin="round" />
+                    <line x1="28" y1="84" x2="48" y2="72" stroke="#fb8500" stroke-width="4" />
+                    <path d="M52 52 L72 28 M64 62 L94 48 M56 42 L48 18" stroke="#ef476f" stroke-width="4" stroke-linecap="round" />
+                    <circle cx="84" cy="24" r="5" fill="#4cc9f0" />
+                    <circle cx="102" cy="40" r="4" fill="#ffd166" />
+                    <rect x="66" y="42" width="8" height="8" transform="rotate(25 66 42)" fill="#06d6a0" />
+                </svg>
+
+                <!-- Bottom-Right Stacked Gift Boxes -->
+                <svg class="sticker-gifts" viewBox="0 0 160 120" aria-hidden="true">
+                    <!-- Yellow Gift -->
+                    <rect x="20" y="54" width="46" height="44" rx="4" fill="#ffe066" stroke="#3c332f" stroke-width="3" />
+                    <rect x="39" y="54" width="8" height="44" fill="#ff758f" stroke="#3c332f" stroke-width="2" />
+                    <rect x="20" y="72" width="46" height="8" fill="#ff758f" stroke="#3c332f" stroke-width="2" />
+                    <!-- Pink Gift -->
+                    <rect x="62" y="42" width="50" height="56" rx="4" fill="#ff9ebb" stroke="#3c332f" stroke-width="3" />
+                    <rect x="83" y="42" width="8" height="56" fill="#fff0f3" stroke="#3c332f" stroke-width="2" />
+                    <path d="M87 42 C76 28, 68 36, 78 42 Z" fill="#fff0f3" stroke="#3c332f" stroke-width="2" />
+                    <path d="M87 42 C98 28, 106 36, 96 42 Z" fill="#fff0f3" stroke="#3c332f" stroke-width="2" />
+                    <!-- Peach Small Gift -->
+                    <rect x="108" y="64" width="38" height="34" rx="4" fill="#ffcad4" stroke="#3c332f" stroke-width="3" />
+                    <rect x="123" y="64" width="8" height="34" fill="#f4845f" stroke="#3c332f" stroke-width="2" />
+                </svg>
+
+                <!-- Heart CLICK ME Button -->
+                <button type="button" class="heart-next-btn" data-next="screen-letter" aria-label="Open anniversary love letter">
+                    <svg viewBox="0 0 100 90" aria-hidden="true">
+                        <path d="M50 84 C50 84 8 56 8 28 C8 13 20 4 33 4 C42 4 47 9 50 15 C53 9 58 4 67 4 C80 4 92 13 92 28 C92 56 50 84 50 84 Z" />
+                    </svg>
+                    <span>CLICK<br />ME</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 4A-2: GINGHAM SCRAPBOOK LOVE LETTER + POLAROID
+             ========================================================= -->
+        <section class="screen screen--gingham" id="screen-letter" aria-labelledby="letterTitle">
+            <div class="scrapbook-sheet scrapbook-letter">
+                <!-- Corner Sticker: Instant Camera -->
+                <svg class="sticker-camera" viewBox="0 0 96 80" aria-hidden="true">
+                    <rect x="8" y="18" width="80" height="54" rx="14" fill="#d8f3dc" stroke="#3c332f" stroke-width="3.5" />
+                    <rect x="22" y="10" width="22" height="10" rx="4" fill="#b7e4c7" stroke="#3c332f" stroke-width="3" />
+                    <circle cx="48" cy="45" r="18" fill="#ffffff" stroke="#3c332f" stroke-width="3.2" />
+                    <path d="M48 54 C48 54 38 47 38 41 A5.5 5.5 0 0 1 48 38 A5.5 5.5 0 0 1 58 41 C58 47 48 54 48 54 Z" fill="#ff758f" />
+                    <circle cx="72" cy="30" r="4.5" fill="#ffd166" stroke="#3c332f" stroke-width="2" />
+                </svg>
+
+                <!-- Top Sticker: Twin Stars -->
+                <svg class="sticker-stars" viewBox="0 0 90 56" aria-hidden="true">
+                    <polygon points="28,6 34,20 49,21 37,31 41,46 28,38 15,46 19,31 7,21 22,20" fill="#a2d2ff" stroke="#3c332f" stroke-width="3" stroke-linejoin="round" />
+                    <polygon points="66,14 70,24 81,25 73,32 75,43 66,37 57,43 59,32 51,25 62,24" fill="#ffe066" stroke="#3c332f" stroke-width="3" stroke-linejoin="round" />
+                </svg>
+
+                <div class="letter-grid">
+                    <!-- Left Column: Polaroid Frame + Bunny + Cherries -->
+                    <div class="letter-left">
+                        <figure class="polaroid-card">
+                            <div class="polaroid-photo" id="polaroidPhotoSlot">
+                                <!-- Default Built-in Inline SVG Romantic Couple Portrait (no external files needed) -->
+                                <svg class="illustrated-photo" viewBox="0 0 240 220" role="img" aria-label="Illustrated romantic couple portrait">
+                                    <defs>
+                                        <linearGradient id="warmSunset" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#ffd6e0" />
+                                            <stop offset="55%" stop-color="#ffe5b4" />
+                                            <stop offset="100%" stop-color="#ffc2d1" />
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="240" height="220" rx="12" fill="url(#warmSunset)" />
+                                    <circle cx="182" cy="54" r="24" fill="#fff7d6" opacity="0.9" />
+                                    <!-- Soft Hills -->
+                                    <path d="M0 175 Q65 145 130 170 T240 165 L240 220 L0 220 Z" fill="#f4acb7" opacity="0.6" />
+                                    <!-- Cozy Couple Silhouette / Cute Chibi Couple -->
+                                    <circle cx="96" cy="112" r="22" fill="#4a3731" />
+                                    <circle cx="96" cy="116" r="18" fill="#ffe0bd" />
+                                    <circle cx="90" cy="116" r="2.2" fill="#3c332f" />
+                                    <circle cx="102" cy="116" r="2.2" fill="#3c332f" />
+                                    <path d="M92 123 Q96 127 100 123" fill="none" stroke="#3c332f" stroke-width="2" stroke-linecap="round" />
+                                    <path d="M74 176 C74 142, 118 142, 118 176 Z" fill="#e56b6f" />
+
+                                    <circle cx="144" cy="116" r="22" fill="#3d2c28" />
+                                    <circle cx="144" cy="119" r="17" fill="#fbd3b6" />
+                                    <circle cx="138" cy="119" r="2.2" fill="#3c332f" />
+                                    <circle cx="150" cy="119" r="2.2" fill="#3c332f" />
+                                    <path d="M140 125 Q144 129 148 125" fill="none" stroke="#3c332f" stroke-width="2" stroke-linecap="round" />
+                                    <path d="M122 176 C122 145, 166 145, 166 176 Z" fill="#6d597a" />
+                                    <!-- Floating Heart between them -->
+                                    <path d="M120 92 C120 92 108 82 108 75 A6.5 6.5 0 0 1 120 71 A6.5 6.5 0 0 1 132 75 C132 82 120 92 120 92 Z" fill="#ff4d6d" />
+                                </svg>
+                            </div>
+                            <!-- // EDIT HERE: Polaroid caption -->
+                            <figcaption class="polaroid-caption" id="polaroidCaption">Cutie</figcaption>
+                        </figure>
+
+                        <!-- Cute Cherries Sticker -->
+                        <svg class="sticker-cherries" viewBox="0 0 70 70" aria-hidden="true">
+                            <path d="M24 38 Q34 14 48 12 Q42 26 48 38" fill="none" stroke="#588157" stroke-width="3.5" stroke-linecap="round" />
+                            <ellipse cx="48" cy="12" rx="10" ry="5" transform="rotate(-18 48 12)" fill="#84a98c" stroke="#3c332f" stroke-width="2.2" />
+                            <circle cx="22" cy="46" r="13" fill="#e63946" stroke="#3c332f" stroke-width="2.8" />
+                            <circle cx="48" cy="48" r="13" fill="#e63946" stroke="#3c332f" stroke-width="2.8" />
+                            <circle cx="18" cy="42" r="3" fill="#ffffff" opacity="0.6" />
+                            <circle cx="44" cy="44" r="3" fill="#ffffff" opacity="0.6" />
+                        </svg>
+
+                        <!-- Cute Peeking White Bunny Sticker -->
+                        <svg class="sticker-bunny" viewBox="0 0 120 130" aria-hidden="true">
+                            <ellipse cx="42" cy="36" rx="13" ry="30" transform="rotate(-10 42 36)" fill="#ffffff" stroke="#3c332f" stroke-width="3.2" />
+                            <ellipse cx="42" cy="38" rx="6" ry="18" transform="rotate(-10 42 38)" fill="#ffb3c6" />
+                            <ellipse cx="78" cy="36" rx="13" ry="30" transform="rotate(10 78 36)" fill="#ffffff" stroke="#3c332f" stroke-width="3.2" />
+                            <ellipse cx="78" cy="38" rx="6" ry="18" transform="rotate(10 78 38)" fill="#ffb3c6" />
+                            <ellipse cx="60" cy="84" rx="40" ry="34" fill="#ffffff" stroke="#3c332f" stroke-width="3.2" />
+                            <circle cx="46" cy="78" r="4" fill="#3c332f" />
+                            <circle cx="74" cy="78" r="4" fill="#3c332f" />
+                            <ellipse cx="38" cy="88" rx="7" ry="4" fill="#ff8fab" opacity="0.7" />
+                            <ellipse cx="82" cy="88" rx="7" ry="4" fill="#ff8fab" opacity="0.7" />
+                            <path d="M56 85 Q60 89 64 85" fill="none" stroke="#3c332f" stroke-width="2.8" stroke-linecap="round" />
+                        </svg>
+                    </div>
+
+                    <!-- Right Column: Dotted Lined Love Letter -->
+                    <article class="letter-paper">
+                        <h2 class="letter-heading" id="letterTitle">HAPPY ANNIVERSARY</h2>
+                        <!-- // EDIT HERE: Love letter content (also editable in script.js CONFIG) -->
+                        <div class="letter-body" id="letterBody">
+                            <p>Happy Anniversary, My Love! ♥</p>
+                            <p>
+                                Every single day with you feels like my favorite chapter. Thank you for
+                                your endless warmth, your gentle heart, and all the little laughs we share
+                                that make ordinary moments unforgettable.
+                            </p>
+                            <p>
+                                Looking back on every memory we've built together makes me fall for you
+                                all over again. You are my safe place, my best friend, my favorite person,
+                                and the brightest part of every single day.
+                            </p>
+                            <p>
+                                Here's to celebrating us today—and to countless more adventures, cozy nights,
+                                and milestones side by side. I love you more than words can ever hold! ♥
+                            </p>
+                        </div>
+
+                        <!-- Cute Bear Hugging Heart Sticker -->
+                        <svg class="sticker-bear-heart" viewBox="0 0 90 90" aria-hidden="true">
+                            <circle cx="28" cy="24" r="10" fill="#ffffff" stroke="#3c332f" stroke-width="2.8" />
+                            <circle cx="62" cy="24" r="10" fill="#ffffff" stroke="#3c332f" stroke-width="2.8" />
+                            <ellipse cx="45" cy="48" rx="28" ry="26" fill="#ffffff" stroke="#3c332f" stroke-width="2.8" />
+                            <circle cx="37" cy="42" r="2.8" fill="#3c332f" />
+                            <circle cx="53" cy="42" r="2.8" fill="#3c332f" />
+                            <path d="M45 72 C45 72 28 60 28 50 A8.5 8.5 0 0 1 45 46 A8.5 8.5 0 0 1 62 50 C62 60 45 72 45 72 Z" fill="#ff758f" stroke="#3c332f" stroke-width="2.5" />
+                        </svg>
+                    </article>
+                </div>
+
+                <button type="button" class="heart-next-btn" data-next="screen-choose" aria-label="Back to choose a penguin">
+                    <svg viewBox="0 0 100 90" aria-hidden="true">
+                        <path d="M50 84 C50 84 8 56 8 28 C8 13 20 4 33 4 C42 4 47 9 50 15 C53 9 58 4 67 4 C80 4 92 13 92 28 C92 56 50 84 50 84 Z" />
+                    </svg>
+                    <span>CLICK<br />ME</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 4B-1: MEMORY PHOTO COLLAGE SCRAPBOOK
+             ========================================================= -->
+        <section class="screen screen--gingham" id="screen-collage" aria-labelledby="collageTitle">
+            <div class="scrapbook-sheet scrapbook-collage">
+                <h2 class="sr-only" id="collageTitle">Our Anniversary Memory Collage</h2>
+
+                <!-- Stickers -->
+                <svg class="sticker-camera" viewBox="0 0 96 80" aria-hidden="true">
+                    <rect x="8" y="18" width="80" height="54" rx="14" fill="#d8f3dc" stroke="#3c332f" stroke-width="3.5" />
+                    <rect x="22" y="10" width="22" height="10" rx="4" fill="#b7e4c7" stroke="#3c332f" stroke-width="3" />
+                    <circle cx="48" cy="45" r="18" fill="#ffffff" stroke="#3c332f" stroke-width="3.2" />
+                    <path d="M48 54 C48 54 38 47 38 41 A5.5 5.5 0 0 1 48 38 A5.5 5.5 0 0 1 58 41 C58 47 48 54 48 54 Z" fill="#ff758f" />
+                    <circle cx="72" cy="30" r="4.5" fill="#ffd166" stroke="#3c332f" stroke-width="2" />
+                </svg>
+
+                <!-- Heart Waffle Cookie Sticker (Bottom Left) -->
+                <svg class="sticker-waffle" viewBox="0 0 96 90" aria-hidden="true">
+                    <path d="M48 82 C48 82 10 56 10 30 C10 15 22 6 34 6 C42 6 46 11 48 16 C50 11 54 6 62 6 C74 6 86 15 86 30 C86 56 48 82 48 82 Z" fill="#e29578" stroke="#6f3e2d" stroke-width="3" />
+                    <path d="M22 30 H74 M26 44 H70 M36 16 V66 M60 16 V66" stroke="#b56548" stroke-width="2.5" opacity="0.65" />
+                    <path d="M48 52 C48 52 38 44 38 38 A5.5 5.5 0 0 1 48 35 A5.5 5.5 0 0 1 58 38 C58 44 48 52 48 52 Z" fill="#ffd6e0" />
+                </svg>
+
+                <!-- Sunflowers Sticker (Bottom Right) -->
+                <svg class="sticker-sunflowers" viewBox="0 0 100 100" aria-hidden="true">
+                    <path d="M38 92 Q42 66 36 48 M64 92 Q62 72 68 58" fill="none" stroke="#588157" stroke-width="4" stroke-linecap="round" />
+                    <circle cx="36" cy="40" r="18" fill="#ffb703" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4" />
+                    <circle cx="36" cy="40" r="14" fill="#ffd166" />
+                    <circle cx="36" cy="40" r="8" fill="#6b4423" />
+                    <circle cx="68" cy="54" r="15" fill="#ffb703" stroke="#d97706" stroke-width="2.5" stroke-dasharray="5 3" />
+                    <circle cx="68" cy="54" r="11" fill="#ffd166" />
+                    <circle cx="68" cy="54" r="6.5" fill="#6b4423" />
+                </svg>
+
+                <!-- 5-Photo Constellation Layout -->
+                <div class="collage-constellation">
+                    <!-- Top Left Photo -->
+                    <div class="collage-item ci-tl">
+                        <div class="circle-frame" id="collageSlot1">
+                            <svg viewBox="0 0 120 120" aria-label="First date walk memory">
+                                <rect width="120" height="120" fill="#fde2e4" />
+                                <circle cx="90" cy="30" r="14" fill="#fff1b8" />
+                                <path d="M0 90 Q40 72 80 86 T120 82 L120 120 L0 120 Z" fill="#a2d2ff" />
+                                <circle cx="48" cy="60" r="12" fill="#4a3731" />
+                                <circle cx="72" cy="62" r="11" fill="#6d597a" />
+                                <path d="M36 96 C36 74, 60 74, 60 96 Z" fill="#ff758f" />
+                                <path d="M60 96 C60 76, 84 76, 84 96 Z" fill="#457b9d" />
+                                <path d="M60 44 C60 44 53 38 53 34 A4 4 0 0 1 60 32 A4 4 0 0 1 67 34 C67 38 60 44 60 44 Z" fill="#e63946" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Top Script Caption -->
+                    <div class="collage-word cw-top" id="collageWordTop">
+                        <span>Beautiful</span>
+                        <span class="mini-hearts">♡ ♡</span>
+                    </div>
+
+                    <!-- Top Right Photo -->
+                    <div class="collage-item ci-tr">
+                        <div class="circle-frame" id="collageSlot2">
+                            <svg viewBox="0 0 120 120" aria-label="Cozy coffee date memory">
+                                <rect width="120" height="120" fill="#e2ece9" />
+                                <rect x="26" y="54" width="26" height="28" rx="6" fill="#fff" stroke="#3c332f" stroke-width="2.5" />
+                                <rect x="68" y="54" width="26" height="28" rx="6" fill="#fff" stroke="#3c332f" stroke-width="2.5" />
+                                <path d="M34 46 Q38 38 34 32 M76 46 Q80 38 76 32" fill="none" stroke="#b5838d" stroke-width="2.5" stroke-linecap="round" />
+                                <path d="M60 44 C60 44 52 37 52 32 A4.5 4.5 0 0 1 60 29 A4.5 4.5 0 0 1 68 32 C68 37 60 44 60 44 Z" fill="#ff758f" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Middle Left Caption -->
+                    <div class="collage-word cw-left" id="collageWordLeft">My Love</div>
+
+                    <!-- Center Heart Photo -->
+                    <div class="collage-item ci-center">
+                        <div class="heart-frame" id="collageSlotCenter">
+                            <svg viewBox="0 0 160 150" aria-label="Center anniversary couple memory">
+                                <defs>
+                                    <clipPath id="centerHeartClip">
+                                        <path d="M80 138 C80 138 14 94 14 48 C14 23 34 8 54 8 C67 8 75 15 80 24 C85 15 93 8 106 8 C126 8 146 23 146 48 C146 94 80 138 80 138 Z" />
+                                    </clipPath>
+                                </defs>
+                                <g clip-path="url(#centerHeartClip)">
+                                    <rect width="160" height="150" fill="#ffccd5" />
+                                    <circle cx="80" cy="40" r="24" fill="#fff0f3" opacity="0.6" />
+                                    <circle cx="62" cy="70" r="16" fill="#5c4742" />
+                                    <circle cx="62" cy="73" r="13" fill="#ffe0bd" />
+                                    <circle cx="98" cy="72" r="15" fill="#463531" />
+                                    <circle cx="98" cy="75" r="12" fill="#fbd3b6" />
+                                    <path d="M40 138 C40 94, 84 94, 84 138 Z" fill="#f28482" />
+                                    <path d="M76 138 C76 96, 120 96, 120 138 Z" fill="#52796f" />
+                                </g>
+                                <path d="M80 138 C80 138 14 94 14 48 C14 23 34 8 54 8 C67 8 75 15 80 24 C85 15 93 8 106 8 C126 8 146 23 146 48 C146 94 80 138 80 138 Z" fill="none" stroke="#ffffff" stroke-width="5" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Middle Right Caption -->
+                    <div class="collage-word cw-right" id="collageWordRight">My Baby</div>
+
+                    <!-- Bottom Left Photo -->
+                    <div class="collage-item ci-bl">
+                        <div class="circle-frame" id="collageSlot3">
+                            <svg viewBox="0 0 120 120" aria-label="Stargazing picnic memory">
+                                <rect width="120" height="120" fill="#2b2d42" />
+                                <circle cx="26" cy="28" r="2" fill="#fff" />
+                                <circle cx="52" cy="20" r="2.5" fill="#ffd166" />
+                                <circle cx="88" cy="30" r="2" fill="#fff" />
+                                <path d="M90 18 A12 12 0 1 0 104 34 A10 10 0 1 1 90 18 Z" fill="#ffe066" />
+                                <path d="M0 90 Q60 74 120 90 L120 120 L0 120 Z" fill="#3d5a80" />
+                                <circle cx="48" cy="76" r="9" fill="#ffe0bd" />
+                                <circle cx="72" cy="76" r="9" fill="#fbd3b6" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Script Caption -->
+                    <div class="collage-word cw-bottom">
+                        <span id="collageWordBottom">Forever</span>
+                        <span class="anniversary-counter" id="collageCounter">♥ Us ♥</span>
+                    </div>
+
+                    <!-- Bottom Right Photo -->
+                    <div class="collage-item ci-br">
+                        <div class="circle-frame" id="collageSlot4">
+                            <svg viewBox="0 0 120 120" aria-label="Flower bouquet memory">
+                                <rect width="120" height="120" fill="#fff1e6" />
+                                <polygon points="44,64 76,64 64,104 56,104" fill="#e29578" />
+                                <circle cx="48" cy="52" r="12" fill="#ff758f" />
+                                <circle cx="72" cy="52" r="12" fill="#ffb3c6" />
+                                <circle cx="60" cy="40" r="13" fill="#ff4d6d" />
+                                <circle cx="60" cy="40" r="4" fill="#ffe066" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="heart-next-btn" data-next="screen-forever" aria-label="Continue to anniversary heart frame">
+                    <svg viewBox="0 0 100 90" aria-hidden="true">
+                        <path d="M50 84 C50 84 8 56 8 28 C8 13 20 4 33 4 C42 4 47 9 50 15 C53 9 58 4 67 4 C80 4 92 13 92 28 C92 56 50 84 50 84 Z" />
+                    </svg>
+                    <span>CLICK<br />ME</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 4B-2: WILL YOU BE MINE? BIG HEART + DATE
+             ========================================================= -->
+        <section class="screen screen--blush" id="screen-forever" aria-labelledby="foreverTitle">
+            <div class="forever-stage">
+                <h2 class="forever-title" id="foreverTitle">Will you be mine?</h2>
+
+                <div class="big-heart-showcase">
+                    <!-- Decorative squiggly ribbons left and right -->
+                    <svg class="ribbon-loop ribbon-left" viewBox="0 0 140 80" aria-hidden="true">
+                        <path d="M6 48 C28 32, 34 62, 54 44 C70 28, 72 64, 96 42 C110 28, 122 44, 136 40" fill="none" stroke="#c94c4c" stroke-width="3" stroke-linecap="round" />
+                    </svg>
+
+                    <!-- Giant Heart Photo Collage Frame -->
+                    <div class="giant-heart-frame" id="foreverHeartSlot">
+                        <svg class="giant-heart-svg" viewBox="0 0 320 290" role="img" aria-label="Romantic anniversary heart portrait">
+                            <defs>
+                                <clipPath id="bigHeartClip">
+                                    <path d="M160 272 C160 272 22 184 22 92 C22 42 62 12 104 12 C131 12 149 26 160 44 C171 26 189 12 216 12 C258 12 298 42 298 92 C298 184 160 272 160 272 Z" />
+                                </clipPath>
+                                <linearGradient id="skyRomantic" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#ffd6e0" />
+                                    <stop offset="50%" stop-color="#ffcad4" />
+                                    <stop offset="100%" stop-color="#f4acb7" />
+                                </linearGradient>
+                            </defs>
+                            <g clip-path="url(#bigHeartClip)">
+                                <rect width="320" height="290" fill="url(#skyRomantic)" />
+                                <circle cx="160" cy="115" r="76" fill="#fff5f7" opacity="0.55" />
+                                <!-- Couple smiling together inside giant heart -->
+                                <circle cx="122" cy="126" r="34" fill="#3f2e29" />
+                                <circle cx="124" cy="132" r="28" fill="#ffe0bd" />
+                                <circle cx="115" cy="132" r="3.5" fill="#3c332f" />
+                                <circle cx="134" cy="132" r="3.5" fill="#3c332f" />
+                                <ellipse cx="108" cy="141" rx="5" ry="3" fill="#ff8fab" opacity="0.7" />
+                                <path d="M118 144 Q124 150 131 144" fill="none" stroke="#3c332f" stroke-width="2.5" stroke-linecap="round" />
+                                <path d="M84 272 C84 180, 166 180, 166 272 Z" fill="#4a5759" />
+
+                                <circle cx="196" cy="134" r="32" fill="#5c3d2e" />
+                                <circle cx="194" cy="138" r="26" fill="#fbd3b6" />
+                                <circle cx="185" cy="138" r="3.2" fill="#3c332f" />
+                                <circle cx="204" cy="138" r="3.2" fill="#3c332f" />
+                                <ellipse cx="209" cy="146" rx="5" ry="3" fill="#ff8fab" opacity="0.7" />
+                                <path d="M188 149 Q194 155 201 149" fill="none" stroke="#3c332f" stroke-width="2.5" stroke-linecap="round" />
+                                <path d="M156 272 C156 184, 238 184, 238 272 Z" fill="#e56b6f" />
+                                <!-- Heart above heads -->
+                                <path d="M160 88 C160 88 142 74 142 64 A10 10 0 0 1 160 58 A10 10 0 0 1 178 64 C178 74 160 88 160 88 Z" fill="#e63946" />
+                            </g>
+                            <path d="M160 272 C160 272 22 184 22 92 C22 42 62 12 104 12 C131 12 149 26 160 44 C171 26 189 12 216 12 C258 12 298 42 298 92 C298 184 160 272 160 272 Z" fill="none" stroke="#ffffff" stroke-width="8" />
+                        </svg>
+
+                        <!-- Small accent mini-hearts on bottom corners of big heart -->
+                        <svg class="mini-corner-heart mch-left" viewBox="0 0 90 82" aria-hidden="true">
+                            <path d="M45 76 C45 76 6 52 6 26 C6 12 17 4 29 4 C37 4 42 8 45 14 C48 8 53 4 61 4 C73 4 84 12 84 26 C84 52 45 76 45 76 Z" fill="#ffe5ec" stroke="#ffffff" stroke-width="4" />
+                            <circle cx="36" cy="36" r="8" fill="#f4acb7" />
+                            <circle cx="54" cy="36" r="8" fill="#9d8189" />
+                        </svg>
+
+                        <svg class="mini-corner-heart mch-right" viewBox="0 0 90 82" aria-hidden="true">
+                            <path d="M45 76 C45 76 6 52 6 26 C6 12 17 4 29 4 C37 4 42 8 45 14 C48 8 53 4 61 4 C73 4 84 12 84 26 C84 52 45 76 45 76 Z" fill="#e2ece9" stroke="#ffffff" stroke-width="4" />
+                            <circle cx="36" cy="36" r="8" fill="#ffb703" />
+                            <circle cx="54" cy="36" r="8" fill="#fb8500" />
+                        </svg>
+                    </div>
+
+                    <svg class="ribbon-loop ribbon-right" viewBox="0 0 140 80" aria-hidden="true">
+                        <path d="M4 40 C18 44, 30 28, 44 42 C68 64, 70 28, 86 44 C106 62, 112 32, 134 48" fill="none" stroke="#c94c4c" stroke-width="3" stroke-linecap="round" />
+                    </svg>
+                </div>
+
+                <!-- // EDIT HERE: Anniversary Date -->
+                <p class="anniversary-date" id="anniversaryDateText">11.05.2026</p>
+
+                <button type="button" class="heart-next-btn" data-next="screen-choose" aria-label="Back to choose a penguin">
+                    <svg viewBox="0 0 100 90" aria-hidden="true">
+                        <path d="M50 84 C50 84 8 56 8 28 C8 13 20 4 33 4 C42 4 47 9 50 15 C53 9 58 4 67 4 C80 4 92 13 92 28 C92 56 50 84 50 84 Z" />
+                    </svg>
+                    <span>CLICK<br />ME</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 4C-1: VIRTUAL HUG FOR YA! / I MISS YOU
+             ========================================================= -->
+        <section class="screen screen--blush" id="screen-hug" aria-labelledby="hugTitle">
+            <div class="hug-stage">
+                <h2 class="hug-title" id="hugTitle">Virtual hug for ya!</h2>
+
+                <div class="hug-bears-wrap" aria-hidden="true">
+                    <!-- Floating Hug Hearts -->
+                    <svg class="hug-heart hh-1" viewBox="0 0 32 30"><path d="M16 28S2 18.4 2 9.2A7.2 7.2 0 0 1 16 5.4 7.2 7.2 0 0 1 30 9.2C30 18.4 16 28 16 28z" /></svg>
+                    <svg class="hug-heart hh-2" viewBox="0 0 32 30"><path d="M16 28S2 18.4 2 9.2A7.2 7.2 0 0 1 16 5.4 7.2 7.2 0 0 1 30 9.2C30 18.4 16 28 16 28z" /></svg>
+                    <svg class="hug-heart hh-3" viewBox="0 0 32 30"><path d="M16 28S2 18.4 2 9.2A7.2 7.2 0 0 1 16 5.4 7.2 7.2 0 0 1 30 9.2C30 18.4 16 28 16 28z" /></svg>
+                    <svg class="hug-heart hh-4" viewBox="0 0 32 30"><path d="M16 28S2 18.4 2 9.2A7.2 7.2 0 0 1 16 5.4 7.2 7.2 0 0 1 30 9.2C30 18.4 16 28 16 28z" /></svg>
+
+                    <!-- High-Resolution Revolving Hugging Bears -->
+                    <div class="hug-bears-stage" id="hugBearsStage" role="img" aria-label="Two cute bears revolving around each other while hugging">
+                        <img class="hug-bears-img is-visible" src="bears/bears_hug_3.jpg" alt="Two cute bears hugging face to face" draggable="false" />
+                        <img class="hug-bears-img" src="bears/bears_hug_1.jpg" alt="Two cute bears revolving in a warm hug" draggable="false" />
+                        <img class="hug-bears-img" src="bears/bears_hug_4.jpg" alt="Two cute bears spinning while hugging" draggable="false" />
+                        <img class="hug-bears-img" src="bears/bears_hug_2.jpg" alt="Two cute bears completing a 360 degree hug" draggable="false" />
+                    </div>
+                    <div class="hug-bears-shadow" aria-hidden="true"></div>
+                </div>
+
+                <p class="hug-bottom-text" id="hugBottomText">I MISS YOU</p>
+
+                <button type="button" class="heart-next-btn" data-next="screen-envelope" aria-label="Open final love envelope">
+                    <svg viewBox="0 0 100 90" aria-hidden="true">
+                        <path d="M50 84 C50 84 8 56 8 28 C8 13 20 4 33 4 C42 4 47 9 50 15 C53 9 58 4 67 4 C80 4 92 13 92 28 C92 56 50 84 50 84 Z" />
+                    </svg>
+                    <span>CLICK<br />ME</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 4C-2: GIANT ENVELOPE "I LOVE YOU" REVEAL
+             ========================================================= -->
+        <section class="screen screen--envelope" id="screen-envelope" aria-labelledby="envelopeMessage">
+            <div class="envelope-outer">
+                <div class="envelope-inner-border">
+                    <div class="envelope-card">
+                        <h2 class="envelope-love-text" id="envelopeMessage">
+                            <span class="love-word lw-1">I</span>
+                            <span class="love-word lw-2">LOVE</span>
+                            <span class="love-word lw-3">YOU</span>
+                        </h2>
+                        <p class="envelope-subnote" id="envelopeSubnote">Happy Anniversary, Forever &amp; Always ♥</p>
+                        <button type="button" class="envelope-back-btn" data-next="screen-choose">
+                            Back to Penguins ♥
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Canvas Confetti CDN for celebratory bursts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <!-- External JavaScript (relative path) -->
+    <script src="script.js"></script>
+</body>
+</html>
